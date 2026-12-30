@@ -7,313 +7,144 @@
 <title>The Journey to a New Beginning — 2027</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  font-family:Arial,sans-serif;
-  background:linear-gradient(145deg,#030b24,#071a3d,#102653);
-  color:#fff;
-  min-height:100vh;
-  overflow-x:hidden;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#030b24,#071a3d,#102653);
+ color:#fff;min-height:100vh;overflow-x:hidden
 }
 
-#stars{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
-  z-index:0;
-}
-
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .star{
-  position:absolute;
-  width:3px;
-  height:3px;
-  background:#fff4c2;
-  border-radius:50%;
-  animation:twinkle 2s infinite alternate;
+ position:absolute;width:3px;height:3px;background:#fff4c2;
+ border-radius:50%;animation:twinkle 2s infinite alternate
 }
-
 @keyframes twinkle{
-  from{opacity:.2;transform:scale(.7)}
-  to{opacity:1;transform:scale(1.5)}
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.5)}
 }
 
 .container{
-  position:relative;
-  z-index:1;
-  width:min(92%,520px);
-  min-height:100vh;
-  margin:auto;
-  padding:55px 0 35px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
+ position:relative;z-index:1;width:min(92%,520px);
+ min-height:100vh;margin:auto;padding:55px 0 35px;
+ display:flex;flex-direction:column;align-items:center;text-align:center
 }
 
-h1{
-  color:#ffe5a0;
-  font-size:27px;
-  line-height:1.4;
-  margin-bottom:14px;
-}
-
-h2{
-  color:#ffe5a0;
-  font-size:23px;
-  margin-bottom:14px;
-}
-
-p{
-  color:#dce7ff;
-  line-height:1.8;
-  font-size:14px;
-}
-
-.gold{
-  color:#ffdc8b;
-}
-
-.small{
-  font-size:12px;
-  color:#aabbdc;
-  margin-top:12px;
-}
+h1{color:#ffe5a0;font-size:27px;line-height:1.4;margin-bottom:14px}
+h2{color:#ffe5a0;font-size:23px;margin-bottom:14px}
+p{color:#dce7ff;line-height:1.8;font-size:14px}
+.gold{color:#ffdc8b}
+.small{font-size:12px;color:#aabbdc;margin-top:12px}
 
 .main-icon{
-  font-size:70px;
-  margin:30px 0 20px;
-  animation:float 3s ease-in-out infinite;
+ font-size:70px;margin:30px 0 20px;
+ animation:float 3s ease-in-out infinite
 }
-
 @keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-12px)}
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
 }
 
-button{
-  font-family:inherit;
-  cursor:pointer;
-  border:none;
-}
-
+button{font-family:inherit;cursor:pointer;border:none}
 .main-btn{
-  margin-top:28px;
-  padding:14px 28px;
-  border-radius:30px;
-  color:#14213d;
-  background:linear-gradient(135deg,#ffe7a3,#d9a94f);
-  font-size:15px;
-  font-weight:bold;
-  box-shadow:0 5px 22px #e8c46c44;
+ margin-top:25px;padding:14px 28px;border-radius:30px;
+ color:#14213d;background:linear-gradient(135deg,#ffe7a3,#d9a94f);
+ font-size:15px;font-weight:bold;box-shadow:0 5px 22px #e8c46c44
 }
+.main-btn:active,.choice:active,.gift:active{transform:scale(.97)}
 
-.main-btn:active,.choice:active{
-  transform:scale(.97);
-}
-
-.progress{
-  color:#b8c8e8;
-  font-size:12px;
-  margin-bottom:20px;
+.progress{color:#b8c8e8;font-size:12px;margin-bottom:20px}
+.divider{
+ width:70%;height:1px;
+ background:linear-gradient(90deg,transparent,#e7c879,transparent);
+ margin:25px auto
 }
 
 .choice-list{
-  width:100%;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:13px;
-  margin-top:26px;
+ width:100%;display:grid;grid-template-columns:1fr;
+ gap:13px;margin-top:26px
 }
-
 .choice{
-  width:100%;
-  min-height:90px;
-  border:1px solid #d6b76b66;
-  border-radius:16px;
-  padding:15px;
-  background:linear-gradient(135deg,#102b55dd,#0b1a38ee);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  text-align:left;
-  gap:13px;
-  transition:.2s;
+ width:100%;min-height:90px;border:1px solid #d6b76b66;
+ border-radius:16px;padding:15px;background:linear-gradient(135deg,#102b55dd,#0b1a38ee);
+ color:#fff;display:flex;align-items:center;text-align:left;gap:13px;
+ transition:.2s
 }
-
-.choice:hover{
-  border-color:#ffe3a0;
-  background:#183866;
-}
-
-.choice .emoji{
-  font-size:29px;
-  flex-shrink:0;
-}
-
-.choice .sentence{
-  font-size:13px;
-  line-height:1.7;
-}
+.choice:hover{border-color:#ffe3a0;background:#183866}
+.choice .emoji{font-size:29px;flex-shrink:0}
+.choice .sentence{font-size:13px;line-height:1.7}
 
 .feedback{
-  margin-top:22px;
-  padding:16px;
-  border:1px solid #e5c47777;
-  border-radius:14px;
-  background:#132b50;
-  color:#ffe5a0;
-  line-height:1.8;
-  font-size:14px;
-  animation:appear .5s ease;
+ margin-top:22px;padding:16px;border:1px solid #e5c47777;
+ border-radius:14px;background:#132b50;color:#ffe5a0;
+ line-height:1.8;font-size:14px;animation:appear .5s ease
 }
-
 @keyframes appear{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.divider{
-  width:70%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,#e7c879,transparent);
-  margin:25px auto;
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 .letter{
-  text-align:left;
-  width:100%;
-  padding:22px;
-  background:#f8edcf;
-  color:#34405a;
-  border-radius:15px;
-  line-height:2;
-  box-shadow:0 8px 30px #0005;
-  margin-top:20px;
-  font-size:14px;
-  animation:appear .7s ease;
+ text-align:left;width:100%;padding:22px;
+ background:#f8edcf;color:#34405a;border-radius:15px;
+ line-height:2;box-shadow:0 8px 30px #0005;
+ margin-top:20px;font-size:14px;animation:appear .7s ease
 }
-
-.letter p{
-  color:#34405a;
-  font-size:14px;
-}
+.letter p{color:#34405a;font-size:14px}
+.letter h2{color:#9b7432}
 
 .gift-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-  width:100%;
-  margin-top:25px;
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;width:100%;margin-top:25px
 }
-
 .gift{
-  min-height:125px;
-  border-radius:15px;
-  border:1px solid #e9c77788;
-  background:linear-gradient(145deg,#183866,#0b1736);
-  color:#ffe4a0;
-  font-size:40px;
-  padding:15px 8px;
-  box-shadow:0 5px 20px #0003;
+ min-height:125px;border-radius:15px;
+ border:1px solid #e9c77788;
+ background:linear-gradient(145deg,#183866,#0b1736);
+ color:#ffe4a0;font-size:40px;padding:15px 8px;
+ box-shadow:0 5px 20px #0003
 }
-
-.gift span{
-  display:block;
-  font-size:12px;
-  margin-top:9px;
-}
+.gift span{display:block;font-size:12px;margin-top:9px}
 
 .modal{
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#000b;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
+ position:fixed;inset:0;z-index:10;background:#000b;
+ display:none;justify-content:center;align-items:center;padding:20px
 }
-
 .modal-box{
-  width:min(100%,380px);
-  padding:28px 20px;
-  border-radius:18px;
-  background:linear-gradient(145deg,#142c55,#07152f);
-  border:1px solid #e7c879;
-  text-align:center;
+ width:min(100%,380px);padding:28px 20px;border-radius:18px;
+ background:linear-gradient(145deg,#142c55,#07152f);
+ border:1px solid #e7c879;text-align:center
 }
+.modal-box p{margin-top:12px}
 
-.modal-box p{
-  margin-top:12px;
-}
-
-.music-control{
-  margin-top:18px;
-  border:1px solid #e8ca7d;
-  background:#142d54;
-  color:#ffe4a0;
-  border-radius:25px;
-  padding:11px 20px;
-  font-size:13px;
-}
-
-.music-note{
-  font-size:11px;
-  color:#aabbdc;
-  margin-top:8px;
-}
-
-#fireworks{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:5;
-}
-
-.hidden{
-  display:none;
-}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
 
 @media(min-width:600px){
-  .container{padding-top:75px}
+ .container{padding-top:75px}
 }
 </style>
 </head>
 
 <body>
-
 <div id="stars"></div>
 <canvas id="fireworks"></canvas>
-
-<!-- เพลงประกอบ -->
-<video id="bgMusic" preload="auto" playsinline
-  style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none">
-  <source src="music/snaptik%2076574738414840088725_v3.mp4" type="video/mp4">
-</video>
 
 <div class="container" id="app"></div>
 
 <div class="modal" id="giftModal">
-  <div class="modal-box">
-    <div style="font-size:55px" id="modalEmoji">🎁</div>
-    <h2 id="modalTitle"></h2>
-    <p id="modalText"></p>
-    <button class="main-btn" onclick="closeGift()">ปิดกล่องของขวัญ</button>
-  </div>
+ <div class="modal-box">
+  <div style="font-size:55px" id="modalEmoji">🎁</div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+  <button class="main-btn" onclick="closeGift()">ปิดกล่องของขวัญ</button>
+ </div>
 </div>
 
 <script>
 const app=document.getElementById("app");
-const bgMusic=document.getElementById("bgMusic");
 
 let currentStep=0;
-let musicStarted=false;
 let answers=[];
 let selectedItems=[];
 
@@ -423,6 +254,8 @@ function renderHome(){
 
 function startJourney(){
  currentStep=0;
+ answers=[];
+ selectedItems=[];
  renderStep();
 }
 
@@ -456,8 +289,7 @@ function pick(index){
  answers[currentStep]=index;
  selectedItems[currentStep]=option[1];
 
- const area=document.getElementById("feedbackArea");
- area.innerHTML=`
+ document.getElementById("feedbackArea").innerHTML=`
   <div class="feedback">
    <div style="font-size:30px">${option[0]}</div>
    <p class="gold">${option[1]}</p>
@@ -487,31 +319,9 @@ function renderFinal(){
   <div class="divider"></div>
   <p>ทุกการเลือกที่ผ่านมาได้กลายเป็นส่วนหนึ่งของเรื่องราวนี้</p>
   <p>และตอนนี้ ถึงเวลาเปิดอ่านคำอวยพรของคุณแล้ว</p>
-
   <button class="main-btn" onclick="openLetter()">เปิดจดหมายอวยพร 💌</button>
-
   <div id="letterArea"></div>
-
-  <div class="divider"></div>
-  <h2>Six Little Gifts</h2>
-  <p>ของขวัญเล็ก ๆ ทั้ง 6 ชิ้นที่เตรียมไว้ให้คุณ</p>
-  <div class="gift-grid">
-   ${gifts.map((g,i)=>`
-    <button class="gift" onclick="openGift(${i})">
-     ${g[0]}<span>${g[1]}</span>
-    </button>
-   `).join("")}
-  </div>
-
-  <button class="main-btn" onclick="celebrate()">🎆 ฉลองปีใหม่ 2027</button>
-
-  <button class="music-control" id="musicButton" onclick="toggleMusic()">
-   ▶ เริ่มเล่นเพลง
-  </button>
-  <p class="music-note">✦ เพลงประกอบการเดินทางของคุณ ✦</p>
  `;
-
- startMusic();
 }
 
 function openLetter(){
@@ -523,12 +333,16 @@ function openLetter(){
 
  area.innerHTML=`
   <div class="letter">
-   <h2 style="color:#9b7432;text-align:center">Dear You,</h2>
+   <h2 style="text-align:center">Dear You,</h2>
    <p>ยินดีต้อนรับสู่ปี 2027 นะ</p>
    <p>ตลอดการเดินทางที่ผ่านมา คุณได้เลือกสิ่งต่าง ๆ ด้วยตัวเอง และทุกตัวเลือกก็กลายเป็นเรื่องราวเล็ก ๆ ที่มีความหมาย</p>
+
    <div style="margin:18px 0;border-top:1px solid #cbb98f"></div>
+
    ${journey}
+
    <div style="margin:18px 0;border-top:1px solid #cbb98f"></div>
+
    <p>ขอให้ปีใหม่นี้เป็นปีที่คุณได้พบกับโอกาสดี ๆ ได้ทำในสิ่งที่ตั้งใจ และได้เติบโตเป็นตัวเองในแบบที่ภูมิใจ</p>
    <p>ไม่จำเป็นต้องสมบูรณ์แบบในทุกวัน ขอเพียงอย่าลืมให้โอกาสตัวเองได้เริ่มต้นใหม่เสมอ</p>
    <p>ขอให้ความสุข ความหวัง และความฝันอยู่เคียงข้างคุณตลอดปีนี้</p>
@@ -537,8 +351,45 @@ function openLetter(){
     Happy New Year 2027 ✨
    </p>
   </div>
+
+  <p style="margin-top:22px">เรื่องราวของคุณยังมีของขวัญอีก 6 ชิ้นรออยู่</p>
+  <button class="main-btn" onclick="showGifts()">
+   ไปเปิดของขวัญชิ้นสุดท้ายกัน ✦
+  </button>
  `;
+
  area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showGifts(){
+ app.innerHTML=`
+  <div class="progress">THE LAST PAGE · 2027</div>
+  <div class="main-icon">🎁</div>
+  <h1>Six Little Gifts</h1>
+  <p class="gold">ของขวัญเล็ก ๆ สำหรับการเริ่มต้นครั้งใหม่</p>
+  <div class="divider"></div>
+  <p>คุณเดินทางมาถึงหน้าสุดท้ายแล้ว</p>
+  <p>ลองเปิดกล่องของขวัญทั้ง 6 ชิ้นที่เตรียมไว้ให้คุณนะ</p>
+
+  <div class="gift-grid">
+   ${gifts.map((g,i)=>`
+    <button class="gift" onclick="openGift(${i})">
+     ${g[0]}<span>${g[1]}</span>
+    </button>
+   `).join("")}
+  </div>
+
+  <div class="divider"></div>
+  <p class="gold">ขอให้ปี 2027 เป็นปีที่ดีของคุณนะ</p>
+  <p>ขอบคุณที่ร่วมเดินทางมาจนถึงหน้าสุดท้าย</p>
+
+  <button class="main-btn" onclick="celebrate()">
+   🎆 ฉลองปีใหม่ 2027
+  </button>
+  <p class="small">THE END · A NEW BEGINNING</p>
+ `;
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function openGift(index){
@@ -553,52 +404,21 @@ function closeGift(){
  document.getElementById("giftModal").style.display="none";
 }
 
-function startMusic(){
- bgMusic.volume=0.65;
- bgMusic.play().then(()=>{
-  musicStarted=true;
-  updateMusicButton();
- }).catch(()=>{
-  musicStarted=false;
-  updateMusicButton();
- });
-}
-
-function toggleMusic(){
- if(bgMusic.paused){
-  bgMusic.play().then(()=>{
-   musicStarted=true;
-   updateMusicButton();
-  }).catch(()=>{
-   updateMusicButton();
-   alert("ยังเล่นเพลงไม่ได้ครับ กรุณาตรวจสอบไฟล์เพลงใน GitHub");
-  });
- }else{
-  bgMusic.pause();
-  musicStarted=false;
-  updateMusicButton();
- }
-}
-
-function updateMusicButton(){
- const btn=document.getElementById("musicButton");
- if(btn){
-  btn.textContent=bgMusic.paused?"▶ เริ่มเล่นเพลง":"Ⅱ ปิดเพลงชั่วคราว";
- }
-}
-
 function celebrate(){
  const canvas=document.getElementById("fireworks");
  const ctx=canvas.getContext("2d");
+
  canvas.width=window.innerWidth;
  canvas.height=window.innerHeight;
 
  const particles=[];
- for(let i=0;i<150;i++){
+
+ for(let i=0;i<180;i++){
   const x=Math.random()*canvas.width;
   const y=Math.random()*canvas.height*.7;
   const angle=Math.random()*Math.PI*2;
   const speed=1+Math.random()*4;
+
   particles.push({
    x,y,
    vx:Math.cos(angle)*speed,
@@ -609,30 +429,38 @@ function celebrate(){
  }
 
  let frame=0;
+
  function animate(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
+
   particles.forEach(p=>{
    p.x+=p.vx;
    p.y+=p.vy;
    p.vy+=.025;
    p.life--;
+
    ctx.globalAlpha=Math.max(0,p.life/90);
    ctx.fillStyle=p.color;
    ctx.beginPath();
    ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
    ctx.fill();
   });
+
   ctx.globalAlpha=1;
   frame++;
-  if(frame<100)requestAnimationFrame(animate);
-  else ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  if(frame<100){
+   requestAnimationFrame(animate);
+  }else{
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
  }
+
  animate();
 }
 
 createStars();
 renderHome();
 </script>
-
 </body>
 </html>

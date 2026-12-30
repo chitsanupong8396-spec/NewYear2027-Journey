@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Journey to a New Beginning — 2027</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -64,6 +65,7 @@ button{
  border:0;border-radius:30px;padding:13px 25px;
  color:#14203b;font-weight:bold;font-size:14px;
  cursor:pointer;margin:10px 5px;
+ font-family:inherit;
 }
 button:disabled{opacity:.4;cursor:not-allowed}
 .secondary{
@@ -87,7 +89,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
  box-shadow:0 8px 35px #0005;margin:25px auto;
 }
 .letter h2{text-align:center;color:#a77a31}
-.footer{margin-top:55px;color:#8193b8;font-size:11px}
+.letter-action{
+ text-align:center;
+ margin:20px 0;
+}
+.letter-action button{
+ width:100%;max-width:320px;
+}
 .gifts{
  display:grid;grid-template-columns:repeat(3,1fr);
  gap:14px;margin:30px auto;
@@ -153,6 +161,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
  .choice-name{font-size:12px}
  .gift{min-height:125px}
  .gift-icon{font-size:39px}
+ .gifts{gap:9px}
 }
 </style>
 </head>
@@ -336,54 +345,93 @@ function renderFinal(){
 
 function openLetter(){
  const letter=document.getElementById("letter");
- const selectedItems=answers.map((a,i)=>steps[i].options[a][1]);
+
+ const selectedItems=answers.map((a,i)=>
+   steps[i].options[a][1]
+ );
+
  letter.style.display="block";
+
  letter.innerHTML=`
+ <div class="letter-action">
+   <p style="color:#a77a31;font-weight:bold">
+   ✦ A SURPRISE IS WAITING FOR YOU ✦
+   </p>
+   <button onclick="showGifts()">
+   🎁 เปิดกล่องของขวัญทั้ง 6 กล่อง
+   </button>
+ </div>
+
  <h2>Dear You, 💌</h2>
  <p>ถึงคุณผู้เดินทางคนเก่ง...</p>
+
  <p>ตลอดการเดินทางครั้งนี้ คุณเลือกที่จะ
  <b>${selectedItems[0]}</b>
  เลือกก้าวผ่านประตูแห่ง
  <b>${selectedItems[1]}</b>
  และเก็บดาวแห่ง <b>${selectedItems[2]}</b> ไว้ในใจ</p>
+
  <p>คุณยังเลือกส่งข้อความ
  <b>${selectedItems[3]}</b>
  พร้อมเก็บคำอธิษฐานเรื่อง
  <b>${selectedItems[4]}</b>
  และนำ <b>${selectedItems[5]}</b>
  ติดตัวไปสู่ปีใหม่</p>
+
  <p>ปี 2027 นี้ ขอให้คุณได้พบกับวันที่ดี มีโอกาสได้ทำสิ่งที่ตั้งใจ มีคนดี ๆ อยู่รอบตัว และมีรอยยิ้มในวันที่ธรรมดา</p>
+
  <p>หากวันไหนมีเรื่องที่ไม่เป็นไปตามหวัง ขอให้จำไว้ว่าคุณไม่จำเป็นต้องเก่งทุกวัน ค่อย ๆ ก้าวไปในจังหวะของตัวเองก็พอ</p>
+
  <p>ขอให้ปีใหม่นี้เป็นปีที่คุณได้เติบโต ได้เรียนรู้ ได้พบเจอเรื่องราวที่น่าจดจำ และได้เริ่มต้นสิ่งดี ๆ อีกครั้ง</p>
+
  <h2>Happy New Year 2027! ✨</h2>
  <p style="text-align:center">ขอให้การเดินทางครั้งใหม่ของคุณสวยงามนะ</p>
  <p style="text-align:right">With best wishes ♡</p>
- <div style="text-align:center">
- <button onclick="showGifts()">YOUR SIX LITTLE GIFTS 🎁</button>
- </div>`;
- letter.scrollIntoView({behavior:"smooth",block:"start"});
+
+ <div class="letter-action">
+   <button onclick="showGifts()">
+   YOUR SIX LITTLE GIFTS 🎁
+   </button>
+ </div>
+ `;
+
+ letter.scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+ });
 }
 
 function showGifts(){
+ document.getElementById("overlay").style.display="none";
+
  content.className="page";
  content.innerHTML=`
  <p class="small">A LITTLE SURPRISE FOR YOU</p>
  <div style="font-size:52px">🎁</div>
  <h2>The Six Secret Gifts</h2>
+
  <p class="story">
  ของขวัญทั้งหกกล่องนี้มีข้อความเล็ก ๆ ซ่อนอยู่<br>
  ลองเปิดทีละกล่อง แล้วเก็บคำอวยพรเหล่านี้ไว้ในใจนะ
  </p>
- <p id="giftCount" style="color:#f8d98a">เปิดแล้ว 0 / 6 กล่อง</p>
+
+ <p id="giftCount" style="color:#f8d98a">
+ เปิดแล้ว ${opened.filter(Boolean).length} / 6 กล่อง
+ </p>
+
  <div class="gifts">
  ${gifts.map((g,i)=>`
  <button class="gift ${opened[i]?"opened":""}" onclick="openGift(${i})">
  <span class="gift-icon">${opened[i]?"💝":g.icon}</span>
  <span class="choice-name">GIFT ${i+1}</span>
- <br><span class="read-mark">${opened[i]?"✓ เปิดแล้ว":"แตะเพื่อเปิด"}</span>
+ <br>
+ <span class="read-mark">${opened[i]?"✓ เปิดแล้ว":"แตะเพื่อเปิด"}</span>
  </button>`).join("")}
  </div>
+
  <div id="giftEnding"></div>`;
+
+ updateGiftEnding();
 }
 
 function openGift(i){
@@ -391,47 +439,53 @@ function openGift(i){
  document.getElementById("modalTitle").textContent=gifts[i].title;
  document.getElementById("modalText").textContent=gifts[i].text;
  document.getElementById("overlay").style.display="flex";
- if(!opened[i]){
+
  opened[i]=true;
- }
 }
 
 function closeGift(){
  document.getElementById("overlay").style.display="none";
  showGifts();
- const count=opened.filter(Boolean).length;
- document.getElementById("giftCount").textContent=
- "เปิดแล้ว "+count+" / 6 กล่อง";
- if(count===6){
- document.getElementById("giftEnding").innerHTML=`
- <div style="font-size:45px;margin-top:25px">🎆✨🎆</div>
- <h2>All Gifts Unlocked!</h2>
- <p class="story">
- คุณเปิดของขวัญครบทั้งหกกล่องแล้ว<br>
- ขอให้ทุกคำอวยพรเหล่านี้เดินทางไปกับคุณตลอดปี 2027
- </p>
- <button onclick="celebrate()">ONE LAST CELEBRATION ✨</button>`;
- celebrate();
- }
 }
 
 function outsideClose(e){
  if(e.target.id==="overlay")closeGift();
 }
 
+function updateGiftEnding(){
+ const count=opened.filter(Boolean).length;
+ const countElement=document.getElementById("giftCount");
+
+ if(countElement){
+  countElement.textContent="เปิดแล้ว "+count+" / 6 กล่อง";
+ }
+
+ if(count===6){
+  document.getElementById("giftEnding").innerHTML=`
+  <div style="font-size:45px;margin-top:25px">🎆✨🎆</div>
+  <h2>All Gifts Unlocked!</h2>
+  <p class="story">
+  คุณเปิดของขวัญครบทั้งหกกล่องแล้ว<br>
+  ขอให้ทุกคำอวยพรเหล่านี้เดินทางไปกับคุณตลอดปี 2027
+  </p>
+  <button onclick="celebrate()">ONE LAST CELEBRATION ✨</button>`;
+ }
+}
+
 function celebrate(){
  for(let i=0;i<24;i++){
- const f=document.createElement("span");
- f.className="firework";
- f.textContent=["✨","⭐","🎉","✦","💛"][i%5];
- f.style.left=Math.random()*100+"%";
- f.style.top=(45+Math.random()*40)+"%";
- document.body.appendChild(f);
- setTimeout(()=>f.remove(),1600);
+  const f=document.createElement("span");
+  f.className="firework";
+  f.textContent=["✨","⭐","🎉","✦","💛"][i%5];
+  f.style.left=Math.random()*100+"%";
+  f.style.top=(45+Math.random()*40)+"%";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1600);
  }
 }
 
 const stars=document.getElementById("stars");
+
 for(let i=0;i<65;i++){
  const s=document.createElement("span");
  s.className="star";
@@ -442,6 +496,7 @@ for(let i=0;i<65;i++){
  s.style.animationDelay=Math.random()*3+"s";
  stars.appendChild(s);
 }
+
 render();
 </script>
 </body>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Journey to a New Beginning — 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:#fff;text-align:center;
+ background:radial-gradient(ellipse at top,#203d78,#08142e 65%,#050b1b);
+ overflow-x:hidden;
+}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+ position:absolute;color:#f8d98a;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.6)}}
+main{
+ position:relative;z-index:1;
+ max-width:600px;margin:auto;
+ padding:65px 20px 40px;
+}
+h1{font-size:27px;color:#f8d98a;line-height:1.5}
+.subtitle{color:#c6d5f2;font-size:14px;letter-spacing:2px}
+.story{
+ line-height:1.9;color:#e3eaff;
+ margin:28px auto;max-width:480px;
+}
+.items{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:35px;
+}
+.choice{
+ border:1px solid #d9b86e;
+ border-radius:16px;padding:18px 5px;
+ background:#ffffff12;color:white;
+ cursor:pointer;transition:.25s;
+ min-height:135px;
+}
+.choice:active{transform:scale(.94)}
+.choice:hover{background:#ffffff25}
+.emoji{font-size:42px;display:block;margin-bottom:12px}
+.choice span:last-child{font-size:13px}
+button{
+ background:linear-gradient(135deg,#f9dc91,#bd8d42);
+ border:0;border-radius:30px;
+ padding:13px 25px;color:#14203b;
+ font-weight:bold;font-size:15px;
+ cursor:pointer;margin-top:20px;
+}
+#message{color:#f8d98a;line-height:1.8;margin-top:25px}
+.footer{margin-top:65px;color:#8193b8;font-size:12px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+ <div class="subtitle">A NEW YEAR • A NEW JOURNEY</div>
+ <h1>The Journey to<br>A New Beginning</h1>
+ <div class="story">
+  ยินดีต้อนรับสู่การเดินทางครั้งใหม่<br>
+  ในค่ำคืนสุดท้ายของปี 2026<br>
+  มีของขวัญปริศนาสามกล่องกำลังรอคุณอยู่...
+ </div>
+ <h2 style="color:#f8d98a">🎁 The First Choice</h2>
+ <p class="story">
+  ทุกการเดินทางย่อมมีจุดเริ่มต้น<br>
+  คืนนี้คุณได้รับของขวัญสามกล่อง<br>
+  คุณอยากเปิดกล่องไหนก่อน?
+ </p>
+ <div class="items">
+  <button class="choice" onclick="choose('เริ่มต้นใหม่')">
+   <span class="emoji">🎁</span>
+   <span>เริ่มต้นใหม่</span>
+  </button>
+  <button class="choice" onclick="choose('ความทรงจำ')">
+   <span class="emoji">🎀</span>
+   <span>ความทรงจำ</span>
+  </button>
+  <button class="choice" onclick="choose('ความหวัง')">
+   <span class="emoji">✨</span>
+   <span>ความหวัง</span>
+  </button>
+ </div>
+ <div id="message"></div>
+ <div class="footer">✦ YOUR JOURNEY BEGINS HERE ✦</div>
+</main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<45;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(8+Math.random()*12)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ stars.appendChild(s);
+}
+function choose(choice){
+ const messages={
+  'เริ่มต้นใหม่':'คุณเลือกที่จะเปิดรับโอกาสใหม่ ๆ ขอให้การเดินทางครั้งนี้เต็มไปด้วยสิ่งดี ๆ',
+  'ความทรงจำ':'คุณเลือกเก็บเรื่องราวที่ผ่านมาไว้เป็นส่วนหนึ่งของการเดินทาง',
+  'ความหวัง':'คุณเลือกแสงเล็ก ๆ ที่จะนำทางไปสู่วันพรุ่งนี้'
+ };
+ document.getElementById('message').innerHTML=
+ '✦ '+messages[choice]+' ✦<br><button onclick="next()">เดินทางต่อ →</button>';
+}
+function next(){
+ document.getElementById('message').innerHTML=
+ 'ประตูบานใหม่กำลังรอคุณอยู่...<br>เราจะพาคุณไปพบกับบทต่อไปในเร็ว ๆ นี้ ✨';
+}
+</script>
+</body>
+</html>

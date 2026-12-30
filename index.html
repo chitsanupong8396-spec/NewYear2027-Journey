@@ -9,8 +9,8 @@
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;
- font-family:Arial,"Tahoma",sans-serif;
- color:#fff;text-align:center;
+ font-family:Arial,Tahoma,sans-serif;
+ color:white;text-align:center;
  background:radial-gradient(ellipse at top,#203d78,#08142e 65%,#050b1b);
  overflow-x:hidden;
 }
@@ -20,52 +20,49 @@ body{
  animation:twinkle 2s infinite alternate;
 }
 @keyframes twinkle{
- from{opacity:1;transform:scale(1)}
- to{opacity:.25;transform:scale(.65)}
+ to{opacity:.2;transform:scale(.5)}
 }
 main{
  position:relative;z-index:1;
  max-width:650px;margin:auto;
- padding:48px 18px 35px;
+ padding:38px 18px 50px;
  min-height:100vh;
 }
 .subtitle{
- color:#c6d5f2;font-size:12px;
- letter-spacing:2px;margin-bottom:15px;
+ color:#c6d5f2;font-size:11px;
+ letter-spacing:2px;margin-bottom:14px;
 }
 h1{font-size:27px;color:#f8d98a;line-height:1.5}
 h2{font-size:23px;color:#f8d98a}
 .story{
  line-height:2;color:#e3eaff;
- margin:22px auto;max-width:500px;
- font-size:15px;
+ margin:22px auto;max-width:500px;font-size:15px;
 }
-.small{font-size:13px;color:#b9c9e8}
+.small{font-size:12px;color:#b9c9e8}
+.progress{
+ width:100%;height:5px;background:#ffffff20;
+ border-radius:10px;margin:20px 0 30px;overflow:hidden;
+}
+#bar{height:100%;width:0;background:#f8d98a;transition:.5s}
 .items{
  display:grid;grid-template-columns:repeat(3,1fr);
  gap:11px;margin:28px auto 15px;
 }
 .choice{
- border:1px solid #d9b86e;
- border-radius:16px;padding:16px 5px;
- background:#ffffff12;color:white;
- cursor:pointer;transition:.25s;
- min-height:145px;
+ border:1px solid #d9b86e;border-radius:16px;
+ padding:15px 5px;background:#ffffff12;color:white;
+ cursor:pointer;transition:.25s;min-height:140px;
  font-family:inherit;
 }
-.choice:hover{background:#ffffff25;transform:translateY(-3px)}
+.choice:hover{background:#ffffff25;transform:translateY(-4px)}
 .choice:active{transform:scale(.95)}
-.choice.selected{
- background:#d6ad5940;
- border:2px solid #f8d98a;
-}
-.emoji{font-size:38px;display:block;margin-bottom:12px}
+.choice.selected{background:#d6ad5940;border:2px solid #f8d98a}
+.emoji{font-size:36px;display:block;margin-bottom:12px}
 .choice-name{font-size:13px;line-height:1.6}
 button{
  background:linear-gradient(135deg,#f9dc91,#bd8d42);
- border:0;border-radius:30px;
- padding:13px 25px;color:#14203b;
- font-weight:bold;font-size:14px;
+ border:0;border-radius:30px;padding:13px 25px;
+ color:#14203b;font-weight:bold;font-size:14px;
  cursor:pointer;margin:10px 5px;
 }
 button:disabled{opacity:.4;cursor:not-allowed}
@@ -77,127 +74,204 @@ button:disabled{opacity:.4;cursor:not-allowed}
  color:#f8d98a;line-height:1.9;
  margin:20px auto;max-width:480px;
 }
-.progress{
- width:100%;height:5px;
- background:#ffffff20;border-radius:10px;
- margin:20px 0 30px;overflow:hidden;
-}
-#bar{
- height:100%;width:0%;
- background:#f8d98a;transition:.4s;
+.page{animation:appear .6s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
 }
 .letter{
- display:none;
- text-align:left;
+ display:none;text-align:left;
  background:#fff9e9;color:#34405a;
- border-radius:15px;padding:25px 20px;
+ border-radius:15px;padding:24px 20px;
  line-height:2;font-size:15px;
- box-shadow:0 8px 35px #0005;
- margin:25px auto;
+ box-shadow:0 8px 35px #0005;margin:25px auto;
 }
 .letter h2{text-align:center;color:#a77a31}
 .footer{margin-top:55px;color:#8193b8;font-size:11px}
-.page{animation:appear .6s ease}
-@keyframes appear{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
+.gifts{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin:30px auto;
+}
+.gift{
+ position:relative;border:1px solid #e0c078;
+ border-radius:15px;padding:17px 5px;
+ background:linear-gradient(145deg,#ffffff18,#ffffff08);
+ color:white;min-height:145px;
+ cursor:pointer;transition:.3s;
+ font-family:inherit;
+}
+.gift:hover{transform:translateY(-5px);background:#ffffff25}
+.gift-icon{
+ display:block;font-size:49px;
+ margin-bottom:9px;
+ animation:giftFloat 2.5s ease-in-out infinite;
+}
+.gift:nth-child(even) .gift-icon{animation-delay:.5s}
+@keyframes giftFloat{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-6px) rotate(2deg)}
+}
+.gift.opened{border-color:#8fd8b6;background:#ffffff20}
+.gift.opened .gift-icon{animation:none}
+.read-mark{color:#9be8bd;font-size:11px}
+.overlay{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:#030817dc;align-items:center;
+ justify-content:center;padding:20px;
+ backdrop-filter:blur(5px);
+}
+.modal{
+ width:100%;max-width:420px;
+ border:1px solid #e4c57e;border-radius:20px;
+ background:linear-gradient(150deg,#1d376b,#09152f);
+ padding:25px 20px;
+ box-shadow:0 0 45px #d9b86e35;
+ animation:modalIn .35s ease;
+}
+@keyframes modalIn{
+ from{opacity:0;transform:scale(.8) translateY(15px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+.modal-icon{font-size:65px}
+.modal h2{margin:12px 0}
+.modal p{line-height:2;color:#e7edff}
+.close{margin-top:15px}
+.firework{
+ position:fixed;z-index:20;pointer-events:none;
+ font-size:25px;
+ animation:fire 1.5s ease-out forwards;
+}
+@keyframes fire{
+ 0%{opacity:1;transform:translateY(0) scale(.4)}
+ 100%{opacity:0;transform:translateY(-160px) scale(1.8)}
 }
 @media(max-width:420px){
- main{padding-top:35px}
+ main{padding-top:30px}
  h1{font-size:24px}
- .choice{min-height:130px}
- .emoji{font-size:32px}
+ .choice{min-height:125px}
+ .emoji{font-size:31px}
  .choice-name{font-size:12px}
+ .gift{min-height:125px}
+ .gift-icon{font-size:39px}
 }
 </style>
 </head>
+
 <body>
 <div class="stars" id="stars"></div>
 
 <main>
 <div class="subtitle">A NEW YEAR • A NEW JOURNEY</div>
 <h1>The Journey to<br>A New Beginning</h1>
-
 <div class="progress"><div id="bar"></div></div>
-
 <section id="content" class="page"></section>
-
 <div class="footer">✦ YOUR JOURNEY BEGINS HERE ✦</div>
 </main>
 
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+ <div class="modal">
+  <div class="modal-icon" id="modalIcon">🎁</div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+  <button class="close" onclick="closeGift()">เก็บข้อความไว้ในใจ ♡</button>
+ </div>
+</div>
+
 <script>
-const steps = [
+const steps=[
 {
- title:"The First Choice",
- emoji:"🎁",
+ title:"The First Choice",emoji:"🎁",
  story:"ทุกการเดินทางย่อมมีจุดเริ่มต้น... คืนนี้คุณได้รับของขวัญปริศนาสามกล่อง บางสิ่งในนั้นอาจเป็นจุดเริ่มต้นของเรื่องราวที่กำลังจะเกิดขึ้น",
  question:"คุณอยากเปิดกล่องไหนก่อน?",
  options:[
-  ["🎁","เริ่มต้นใหม่","คุณเลือกเปิดรับโอกาสใหม่ ๆ และพร้อมก้าวไปข้างหน้า"],
-  ["🎀","ความทรงจำ","คุณเลือกเก็บเรื่องราวที่ผ่านมาไว้เป็นส่วนหนึ่งของตัวเอง"],
-  ["✨","ความหวัง","คุณเลือกแสงเล็ก ๆ ที่จะนำทางไปสู่วันพรุ่งนี้"]
+ ["🎁","เริ่มต้นใหม่","คุณเลือกเปิดรับโอกาสใหม่ ๆ และพร้อมก้าวไปข้างหน้า"],
+ ["🎀","ความทรงจำ","คุณเลือกเก็บเรื่องราวที่ผ่านมาไว้เป็นส่วนหนึ่งของตัวเอง"],
+ ["✨","ความหวัง","คุณเลือกแสงเล็ก ๆ ที่จะนำทางไปสู่วันพรุ่งนี้"]
  ]
 },
 {
- title:"A Door to Tomorrow",
- emoji:"🚪",
+ title:"A Door to Tomorrow",emoji:"🚪",
  story:"เมื่อเปิดกล่องของขวัญ แสงสีทองก็ลอยออกมาและนำทางคุณไปยังสถานที่แห่งหนึ่ง ตรงหน้ามีประตูสามบานรออยู่ แต่ละบานซ่อนเรื่องราวที่แตกต่างกัน",
  question:"คุณจะเลือกเดินผ่านประตูบานไหน?",
  options:[
-  ["🌠","ความฝัน","คุณเลือกเดินตามสิ่งที่หัวใจอยากทำ"],
-  ["🗝️","ความกล้าหาญ","คุณเลือกเผชิญหน้ากับสิ่งใหม่ แม้ยังไม่รู้ว่าจะเป็นอย่างไร"],
-  ["🌈","ความสุข","คุณเลือกมองหาความสุขจากสิ่งเล็ก ๆ รอบตัว"]
+ ["🌠","ความฝัน","คุณเลือกเดินตามสิ่งที่หัวใจอยากทำ"],
+ ["🗝️","ความกล้าหาญ","คุณเลือกเผชิญหน้ากับสิ่งใหม่ แม้ยังไม่รู้ว่าจะเป็นอย่างไร"],
+ ["🌈","ความสุข","คุณเลือกมองหาความสุขจากสิ่งเล็ก ๆ รอบตัว"]
  ]
 },
 {
- title:"Find Your Star",
- emoji:"⭐",
+ title:"Find Your Star",emoji:"⭐",
  story:"เมื่อผ่านประตูมาได้ คุณก็พบกับท้องฟ้ากว้างใหญ่ที่เต็มไปด้วยดวงดาว มีดาวสามดวงที่ส่องแสงโดดเด่น ราวกับกำลังรอให้คุณเลือก",
  question:"ดาวดวงไหนดึงดูดสายตาคุณมากที่สุด?",
  options:[
-  ["🌟","ความหวัง","ดาวดวงนี้จะคอยเตือนว่าพรุ่งนี้ยังมีโอกาสดี ๆ เสมอ"],
-  ["💫","ความฝัน","ดาวดวงนี้จะคอยนำทางให้คุณไม่ลืมเป้าหมาย"],
-  ["🌙","ความสงบ","ดาวดวงนี้จะเตือนให้คุณได้พักและดูแลหัวใจตัวเอง"]
+ ["🌟","ความหวัง","ดาวดวงนี้จะคอยเตือนว่าพรุ่งนี้ยังมีโอกาสดี ๆ เสมอ"],
+ ["💫","ความฝัน","ดาวดวงนี้จะคอยนำทางให้คุณไม่ลืมเป้าหมาย"],
+ ["🌙","ความสงบ","ดาวดวงนี้จะเตือนให้คุณได้พักและดูแลหัวใจตัวเอง"]
  ]
 },
 {
- title:"A Little Message",
- emoji:"💌",
+ title:"A Little Message",emoji:"💌",
  story:"แสงจากดวงดาวนำทางคุณไปพบกับโต๊ะไม้เล็ก ๆ บนโต๊ะมีจดหมายสามฉบับวางอยู่ บางฉบับอาจเป็นข้อความถึงตัวเอง บางฉบับอาจเป็นสิ่งที่อยากบอกใครสักคน",
  question:"คุณอยากเปิดอ่านจดหมายฉบับไหน?",
  options:[
-  ["🪞","ถึงตัวเอง","คุณเลือกส่งข้อความดี ๆ ให้ตัวเองในวันที่ผ่านมา"],
-  ["💗","ถึงคนสำคัญ","คุณเลือกเก็บความรู้สึกดี ๆ ที่มีต่อใครบางคน"],
-  ["📮","ถึงอนาคต","คุณเลือกฝากข้อความไว้ให้ตัวเองในวันข้างหน้า"]
+ ["🪞","ถึงตัวเอง","คุณเลือกส่งข้อความดี ๆ ให้ตัวเองในวันที่ผ่านมา"],
+ ["💗","ถึงคนสำคัญ","คุณเลือกเก็บความรู้สึกดี ๆ ที่มีต่อใครบางคน"],
+ ["📮","ถึงอนาคต","คุณเลือกฝากข้อความไว้ให้ตัวเองในวันข้างหน้า"]
  ]
 },
 {
- title:"A Wish for You",
- emoji:"🕯️",
+ title:"A Wish for You",emoji:"🕯️",
  story:"เมื่ออ่านจดหมายจบ คุณเดินทางต่อไปจนพบแสงสามดวงที่ลอยอยู่กลางท้องฟ้า ราวกับเป็นความปรารถนาดีที่ใครบางคนฝากไว้ให้",
  question:"คุณอยากเก็บแสงดวงไหนไว้กับตัว?",
  options:[
-  ["☀️","ความสุข","ขอให้มีรอยยิ้มและช่วงเวลาดี ๆ เข้ามาในชีวิต"],
-  ["🔥","ความเข้มแข็ง","ขอให้มีพลังใจในการผ่านเรื่องยาก ๆ"],
-  ["🌱","การเติบโต","ขอให้ทุกวันเป็นโอกาสในการเรียนรู้และพัฒนาตัวเอง"]
+ ["☀️","ความสุข","ขอให้มีรอยยิ้มและช่วงเวลาดี ๆ เข้ามาในชีวิต"],
+ ["🔥","ความเข้มแข็ง","ขอให้มีพลังใจในการผ่านเรื่องยาก ๆ"],
+ ["🌱","การเติบโต","ขอให้ทุกวันเป็นโอกาสในการเรียนรู้และพัฒนาตัวเอง"]
  ]
 },
 {
- title:"One Last Memory",
- emoji:"🫙",
+ title:"One Last Memory",emoji:"🫙",
  story:"ในที่สุดคุณก็มาถึงจุดหมายสุดท้าย ก่อนก้าวเข้าสู่ปีใหม่ คุณพบขวดแก้วสามใบ แต่ละใบมีสิ่งหนึ่งที่คุณสามารถเก็บไว้เป็นส่วนหนึ่งของการเดินทางครั้งนี้",
  question:"คุณจะเก็บสิ่งใดไว้ในความทรงจำ?",
  options:[
-  ["🌸","ความทรงจำดี ๆ","คุณเลือกเก็บช่วงเวลาที่ทำให้หัวใจอบอุ่น"],
-  ["📖","บทเรียนที่ผ่านมา","คุณเลือกเก็บสิ่งที่ได้เรียนรู้จากปีที่ผ่านมา"],
-  ["🦋","ความหวังครั้งใหม่","คุณเลือกเก็บความตั้งใจที่จะเริ่มต้นอีกครั้ง"]
+ ["🌸","ความทรงจำดี ๆ","คุณเลือกเก็บช่วงเวลาที่ทำให้หัวใจอบอุ่น"],
+ ["📖","บทเรียนที่ผ่านมา","คุณเลือกเก็บสิ่งที่ได้เรียนรู้จากปีที่ผ่านมา"],
+ ["🦋","ความหวังครั้งใหม่","คุณเลือกเก็บความตั้งใจที่จะเริ่มต้นอีกครั้ง"]
  ]
+}
+];
+
+const gifts=[
+{
+ icon:"🎁",title:"A Little Happiness",
+ text:"ขอให้ปีนี้มีเรื่องเล็ก ๆ ที่ทำให้คุณยิ้มได้ในทุกวัน ไม่ว่าจะเป็นเพลงโปรด อาหารอร่อย หรือช่วงเวลาธรรมดาที่แสนพิเศษ อย่าลืมว่าความสุขไม่จำเป็นต้องเป็นเรื่องใหญ่เสมอไปนะ"
+},
+{
+ icon:"🎀",title:"Never Give Up",
+ text:"ในวันที่อะไร ๆ ไม่เป็นอย่างที่คิด ขอให้คุณยังมีแรงใจที่จะลองอีกครั้ง ไม่จำเป็นต้องรีบไปถึงจุดหมาย แค่ยังไม่หยุดเดินก็ถือว่าเก่งมากแล้ว"
+},
+{
+ icon:"⭐",title:"Believe in Yourself",
+ text:"อย่าลืมเชื่อมั่นในตัวเองนะ คุณมีคุณค่าในแบบที่เป็น และไม่จำเป็นต้องเปรียบเทียบเส้นทางของตัวเองกับใคร ค่อย ๆ เติบโตในแบบของคุณก็พอ"
+},
+{
+ icon:"💌",title:"Beautiful Memories",
+ text:"ขอให้ปีใหม่นี้เต็มไปด้วยความทรงจำดี ๆ มีเสียงหัวเราะ มีผู้คนที่ทำให้วันธรรมดาน่าจดจำ และมีเรื่องราวที่เมื่อนึกย้อนกลับมาแล้วก็ยังยิ้มได้"
+},
+{
+ icon:"🌈",title:"New Opportunities",
+ text:"ขอให้มีโอกาสดี ๆ เดินเข้ามา ขอให้ได้ลองทำสิ่งใหม่ ได้เรียนรู้สิ่งที่ไม่เคยรู้ และได้พบเส้นทางที่ทำให้คุณรู้สึกภูมิใจในตัวเอง"
+},
+{
+ icon:"🦋",title:"A Special Wish",
+ text:"คำอวยพรสุดท้ายนี้ ขอให้คุณได้รับความรัก ความปรารถนาดี และความสบายใจ ขอให้ปี 2027 เป็นปีที่อ่อนโยนกับคุณ และขอให้คุณมีวันที่ดีมากกว่าที่เคยคาดหวังไว้"
 }
 ];
 
 let current=0;
 let answers=[];
 let selected=-1;
+let opened=Array(6).fill(false);
 
 const content=document.getElementById("content");
 const bar=document.getElementById("bar");
@@ -206,7 +280,6 @@ function render(){
  selected=-1;
  const step=steps[current];
  bar.style.width=((current+1)/7*100)+"%";
-
  content.className="page";
  content.innerHTML=`
  <p class="small">CHAPTER ${current+1} / 6</p>
@@ -222,16 +295,14 @@ function render(){
  </button>`).join("")}
  </div>
  <div id="message">เลือกสิ่งที่คุณชอบได้เลย ✨</div>
- <button id="next" disabled onclick="goNext()">เดินทางต่อ →</button>
- `;
+ <button id="next" disabled onclick="goNext()">เดินทางต่อ →</button>`;
 }
 
 function pick(i){
  selected=i;
  const step=steps[current];
- const buttons=document.querySelectorAll(".choice");
- buttons.forEach((b,index)=>{
-  b.classList.toggle("selected",index===i);
+ document.querySelectorAll(".choice").forEach((b,index)=>{
+ b.classList.toggle("selected",index===i);
  });
  document.getElementById("message").innerHTML=
  "✦ "+step.options[i][2]+" ✦";
@@ -242,11 +313,8 @@ function goNext(){
  if(selected<0)return;
  answers[current]=selected;
  current++;
- if(current<6){
-  render();
- }else{
-  renderFinal();
- }
+ if(current<6)render();
+ else renderFinal();
 }
 
 function renderFinal(){
@@ -263,60 +331,108 @@ function renderFinal(){
  </p>
  <p style="color:#f8d98a">พร้อมเปิดจดหมายของคุณหรือยัง?</p>
  <button onclick="openLetter()">OPEN YOUR LETTER 💌</button>
- <div class="letter" id="letter"></div>
- `;
+ <div class="letter" id="letter"></div>`;
 }
 
 function openLetter(){
  const letter=document.getElementById("letter");
  const selectedItems=answers.map((a,i)=>steps[i].options[a][1]);
-
  letter.style.display="block";
  letter.innerHTML=`
  <h2>Dear You, 💌</h2>
  <p>ถึงคุณผู้เดินทางคนเก่ง...</p>
- <p>
- ตลอดการเดินทางครั้งนี้ คุณเลือกที่จะ
+ <p>ตลอดการเดินทางครั้งนี้ คุณเลือกที่จะ
  <b>${selectedItems[0]}</b>
  เลือกก้าวผ่านประตูแห่ง
  <b>${selectedItems[1]}</b>
- และเก็บดาวแห่ง
- <b>${selectedItems[2]}</b>
- ไว้ในใจ
- </p>
- <p>
- คุณยังเลือกส่งข้อความ
+ และเก็บดาวแห่ง <b>${selectedItems[2]}</b> ไว้ในใจ</p>
+ <p>คุณยังเลือกส่งข้อความ
  <b>${selectedItems[3]}</b>
  พร้อมเก็บคำอธิษฐานเรื่อง
  <b>${selectedItems[4]}</b>
- และนำ
- <b>${selectedItems[5]}</b>
- ติดตัวไปสู่ปีใหม่
- </p>
- <p>
- ปี 2027 นี้ ขอให้คุณได้พบกับวันที่ดี
- มีโอกาสได้ทำสิ่งที่ตั้งใจ
- มีคนดี ๆ อยู่รอบตัว และมีรอยยิ้มในวันที่ธรรมดา
- </p>
- <p>
- หากวันไหนมีเรื่องที่ไม่เป็นไปตามหวัง
- ขอให้จำไว้ว่าคุณไม่จำเป็นต้องเก่งทุกวัน
- ค่อย ๆ ก้าวไปในจังหวะของตัวเองก็พอ
- </p>
- <p>
- ขอให้ปีใหม่นี้เป็นปีที่คุณได้เติบโต
- ได้เรียนรู้ ได้พบเจอเรื่องราวที่น่าจดจำ
- และได้เริ่มต้นสิ่งดี ๆ อีกครั้ง
- </p>
+ และนำ <b>${selectedItems[5]}</b>
+ ติดตัวไปสู่ปีใหม่</p>
+ <p>ปี 2027 นี้ ขอให้คุณได้พบกับวันที่ดี มีโอกาสได้ทำสิ่งที่ตั้งใจ มีคนดี ๆ อยู่รอบตัว และมีรอยยิ้มในวันที่ธรรมดา</p>
+ <p>หากวันไหนมีเรื่องที่ไม่เป็นไปตามหวัง ขอให้จำไว้ว่าคุณไม่จำเป็นต้องเก่งทุกวัน ค่อย ๆ ก้าวไปในจังหวะของตัวเองก็พอ</p>
+ <p>ขอให้ปีใหม่นี้เป็นปีที่คุณได้เติบโต ได้เรียนรู้ ได้พบเจอเรื่องราวที่น่าจดจำ และได้เริ่มต้นสิ่งดี ๆ อีกครั้ง</p>
  <h2>Happy New Year 2027! ✨</h2>
  <p style="text-align:center">ขอให้การเดินทางครั้งใหม่ของคุณสวยงามนะ</p>
  <p style="text-align:right">With best wishes ♡</p>
- `;
+ <div style="text-align:center">
+ <button onclick="showGifts()">YOUR SIX LITTLE GIFTS 🎁</button>
+ </div>`;
  letter.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
+function showGifts(){
+ content.className="page";
+ content.innerHTML=`
+ <p class="small">A LITTLE SURPRISE FOR YOU</p>
+ <div style="font-size:52px">🎁</div>
+ <h2>The Six Secret Gifts</h2>
+ <p class="story">
+ ของขวัญทั้งหกกล่องนี้มีข้อความเล็ก ๆ ซ่อนอยู่<br>
+ ลองเปิดทีละกล่อง แล้วเก็บคำอวยพรเหล่านี้ไว้ในใจนะ
+ </p>
+ <p id="giftCount" style="color:#f8d98a">เปิดแล้ว 0 / 6 กล่อง</p>
+ <div class="gifts">
+ ${gifts.map((g,i)=>`
+ <button class="gift ${opened[i]?"opened":""}" onclick="openGift(${i})">
+ <span class="gift-icon">${opened[i]?"💝":g.icon}</span>
+ <span class="choice-name">GIFT ${i+1}</span>
+ <br><span class="read-mark">${opened[i]?"✓ เปิดแล้ว":"แตะเพื่อเปิด"}</span>
+ </button>`).join("")}
+ </div>
+ <div id="giftEnding"></div>`;
+}
+
+function openGift(i){
+ document.getElementById("modalIcon").textContent=gifts[i].icon;
+ document.getElementById("modalTitle").textContent=gifts[i].title;
+ document.getElementById("modalText").textContent=gifts[i].text;
+ document.getElementById("overlay").style.display="flex";
+ if(!opened[i]){
+ opened[i]=true;
+ }
+}
+
+function closeGift(){
+ document.getElementById("overlay").style.display="none";
+ showGifts();
+ const count=opened.filter(Boolean).length;
+ document.getElementById("giftCount").textContent=
+ "เปิดแล้ว "+count+" / 6 กล่อง";
+ if(count===6){
+ document.getElementById("giftEnding").innerHTML=`
+ <div style="font-size:45px;margin-top:25px">🎆✨🎆</div>
+ <h2>All Gifts Unlocked!</h2>
+ <p class="story">
+ คุณเปิดของขวัญครบทั้งหกกล่องแล้ว<br>
+ ขอให้ทุกคำอวยพรเหล่านี้เดินทางไปกับคุณตลอดปี 2027
+ </p>
+ <button onclick="celebrate()">ONE LAST CELEBRATION ✨</button>`;
+ celebrate();
+ }
+}
+
+function outsideClose(e){
+ if(e.target.id==="overlay")closeGift();
+}
+
+function celebrate(){
+ for(let i=0;i<24;i++){
+ const f=document.createElement("span");
+ f.className="firework";
+ f.textContent=["✨","⭐","🎉","✦","💛"][i%5];
+ f.style.left=Math.random()*100+"%";
+ f.style.top=(45+Math.random()*40)+"%";
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),1600);
+ }
+}
+
 const stars=document.getElementById("stars");
-for(let i=0;i<55;i++){
+for(let i=0;i<65;i++){
  const s=document.createElement("span");
  s.className="star";
  s.textContent=Math.random()>.5?"✦":"·";
@@ -326,7 +442,6 @@ for(let i=0;i<55;i++){
  s.style.animationDelay=Math.random()*3+"s";
  stars.appendChild(s);
 }
-
 render();
 </script>
 </body>

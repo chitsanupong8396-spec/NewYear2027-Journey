@@ -153,6 +153,26 @@ button:disabled{opacity:.4;cursor:not-allowed}
  0%{opacity:1;transform:translateY(0) scale(.4)}
  100%{opacity:0;transform:translateY(-160px) scale(1.8)}
 }
+
+/* ปุ่มควบคุมเพลง */
+.music-control{
+ display:inline-block;
+ margin:12px auto 5px;
+ padding:10px 20px;
+ border:1px solid #e4c57e;
+ border-radius:25px;
+ background:#ffffff12;
+ color:#f8d98a;
+ font-size:13px;
+ cursor:pointer;
+}
+.music-note{
+ color:#c6d5f2;
+ font-size:12px;
+ line-height:1.8;
+ margin:5px auto 15px;
+}
+
 @media(max-width:420px){
  main{padding-top:30px}
  h1{font-size:24px}
@@ -168,6 +188,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <body>
 <div class="stars" id="stars"></div>
+
+<!-- เพลง Payphone -->
+<audio id="bgMusic" preload="auto" loop playsinline>
+ <source src="music/snaptik%207657473841484008725_v3.mp4" type="video/mp4">
+</audio>
 
 <main>
 <div class="subtitle">A NEW YEAR • A NEW JOURNEY</div>
@@ -284,6 +309,48 @@ let opened=Array(6).fill(false);
 
 const content=document.getElementById("content");
 const bar=document.getElementById("bar");
+const bgMusic=document.getElementById("bgMusic");
+let musicStarted=false;
+
+function startMusic(){
+ bgMusic.volume=0.65;
+
+ const playAttempt=bgMusic.play();
+
+ if(playAttempt!==undefined){
+  playAttempt.then(()=>{
+   musicStarted=true;
+   updateMusicButton();
+  }).catch(()=>{
+   musicStarted=false;
+   updateMusicButton();
+  });
+ }
+}
+
+function toggleMusic(){
+ if(bgMusic.paused){
+  bgMusic.play().then(()=>{
+   musicStarted=true;
+   updateMusicButton();
+  }).catch(()=>{
+   updateMusicButton();
+  });
+ }else{
+  bgMusic.pause();
+  musicStarted=false;
+  updateMusicButton();
+ }
+}
+
+function updateMusicButton(){
+ const btn=document.getElementById("musicButton");
+ if(!btn)return;
+
+ btn.textContent=bgMusic.paused
+  ?"▶ เริ่มเล่นเพลง"
+  :"Ⅱ ปิดเพลงชั่วคราว";
+}
 
 function render(){
  selected=-1;
@@ -339,8 +406,19 @@ function renderFinal(){
  และทุกการเลือกก็กลายเป็นส่วนหนึ่งของเรื่องราวนี้
  </p>
  <p style="color:#f8d98a">พร้อมเปิดจดหมายของคุณหรือยัง?</p>
+
+ <button class="music-control" id="musicButton" onclick="toggleMusic()">
+ ▶ เริ่มเล่นเพลง
+ </button>
+ <p class="music-note">
+ ✦ เพลงประกอบการเดินทางของคุณ ✦
+ </p>
+
  <button onclick="openLetter()">OPEN YOUR LETTER 💌</button>
  <div class="letter" id="letter"></div>`;
+
+ // เริ่มเล่นเพลงเมื่อเข้าสู่บทสุดท้าย
+ startMusic();
 }
 
 function openLetter(){
